@@ -3,15 +3,75 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>كلمة اليوم</title>
+  <title>كلمة اليوم | Arabic Wordle</title>
+  <meta name="description" content="لعبة كلمة اليوم: خمّن الكلمة العربية في 6 محاولات. An Arabic version of Wordle.">
+  <meta property="og:title" content="كلمة اليوم | Arabic Wordle">
+  <meta property="og:description" content="خمّن الكلمة العربية في 6 محاولات. كلمة جديدة كل يوم!">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🟩</text></svg>">
   <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header><h1>كلمة اليوم</h1></header>
-  <div id="message"></div>
-  <div id="board"></div>
+  <header>
+    <button id="help-btn" class="icon-btn" aria-label="طريقة اللعب">?</button>
+    <h1>كلمة اليوم</h1>
+    <button id="stats-btn" class="icon-btn" aria-label="الإحصائيات">📊</button>
+  </header>
+
+  <div id="toast"></div>
+
+  <main><div id="board"></div></main>
   <div id="keyboard"></div>
+
+  <!-- How to play -->
+  <div id="help-modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close" aria-label="إغلاق">×</button>
+      <h2>طريقة اللعب</h2>
+      <p>خمّن كلمة اليوم في <b>6 محاولات</b>.</p>
+      <p>اكتب كلمة من 5 حروف ثم اضغط <b>إدخال</b>. يتغير لون المربعات ليوضح مدى قربك من الكلمة.</p>
+      <h3>أمثلة</h3>
+      <div class="example">
+        <div class="row"><div class="tile correct">ز</div><div class="tile">ي</div><div class="tile">ت</div><div class="tile">و</div><div class="tile">ن</div></div>
+        <p>حرف <b>ز</b> في الكلمة وفي المكان الصحيح.</p>
+      </div>
+      <div class="example">
+        <div class="row"><div class="tile">س</div><div class="tile present">ح</div><div class="tile">ا</div><div class="tile">ب</div><div class="tile">ة</div></div>
+        <p>حرف <b>ح</b> في الكلمة لكن في مكان آخر.</p>
+      </div>
+      <div class="example">
+        <div class="row"><div class="tile">ش</div><div class="tile">ا</div><div class="tile">ح</div><div class="tile absent">ن</div><div class="tile">ة</div></div>
+        <p>حرف <b>ن</b> ليس في الكلمة.</p>
+      </div>
+      <p>الهمزة على الألف (أ إ آ) تُكتب <b>ا</b>. كلمة جديدة كل يوم!</p>
+      <p class="credit">صنعتها <a href="https://github.com/lindasharaf" target="_blank" rel="noopener">Linda Sharaf</a></p>
+    </div>
+  </div>
+
+  <!-- Statistics -->
+  <div id="stats-modal" class="modal hidden">
+    <div class="modal-box">
+      <button class="close" aria-label="إغلاق">×</button>
+      <h2>الإحصائيات</h2>
+      <div class="stats">
+        <div><div class="num" id="stat-played">0</div><div class="label">لعبت</div></div>
+        <div><div class="num" id="stat-pct">0</div><div class="label">نسبة الفوز %</div></div>
+        <div><div class="num" id="stat-streak">0</div><div class="label">السلسلة الحالية</div></div>
+        <div><div class="num" id="stat-max">0</div><div class="label">أطول سلسلة</div></div>
+      </div>
+      <h3>توزيع المحاولات</h3>
+      <div id="dist"></div>
+      <div id="share-area" class="hidden">
+        <div>
+          <div class="next-label">الكلمة التالية بعد</div>
+          <div id="countdown">00:00:00</div>
+        </div>
+        <button id="share-btn">مشاركة 🔗</button>
+      </div>
+      <button id="again-btn" class="hidden">العب كلمة أخرى 🔄</button>
+    </div>
+  </div>
+
   <script src="words.js"></script>
   <script src="script.js"></script>
 </body>
